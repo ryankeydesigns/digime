@@ -77,3 +77,19 @@ html:lang(zh-Hans) .work>h2,html:lang(zh-Hans) .about h2,html:lang(zh-Hans) .ser
 
 /* Shared, text-only wordmark on the work index and case pages. */
 .bar .brand.rk-wordmark,.idx-brand.rk-wordmark{font-size:1.2rem;font-weight:750;letter-spacing:-.055em;line-height:1;white-space:nowrap}
+
+
+/* Case site-map: distinguish the parent website and align its card with the first branch. */
+.route-map .route-root{
+  box-sizing:border-box;
+  width:calc((100% - 1.6rem) / 3);
+  min-width:0;
+  background:#202020;
+  color:#fff;
+  overflow-wrap:anywhere;
+}
+.route-map .route-root .accent,
+.route-map .route-root>span:last-child{color:#fff}
+@media(max-width:700px){
+  .route-map .route-root{width:100%}
+}
