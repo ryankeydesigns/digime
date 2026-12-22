@@ -147,3 +147,6 @@ html:lang(zh-Hans) .idx-title h1{letter-spacing:-.06em}
 @media(min-width:900px){
   html:lang(en) .rk-index .about-copy .lede{max-width:min(100%,56rem);text-wrap:balance}
 }
+
+/* Initial Group's real screenshots keep their aspect ratio in the moving gallery. */
+.idx-strip-track img[src*="/assets/initial-group/"]{object-fit:contain;background:#f1f1f1}
