@@ -142,3 +142,8 @@ html:lang(zh-Hans) .idx-title h1{letter-spacing:-.06em}
  .idx-weather-full{display:none}
  .idx-weather-short{display:inline}
 }
+
+/* Use the full desktop copy column for the English profile paragraph. */
+@media(min-width:900px){
+  html:lang(en) .rk-index .about-copy .lede{max-width:min(100%,56rem);text-wrap:balance}
+}
