@@ -7,6 +7,8 @@
     button.textContent=en?'中文':'EN';button.setAttribute('aria-label',en?'切换到中文':'Switch to English');
     try{localStorage.setItem('rk-concept-language',lang);}catch{}
   };
-  try{if(localStorage.getItem('rk-concept-language')==='en')apply('en');}catch{}
+  let initialLanguage = 'en';
+  try { if (localStorage.getItem('rk-concept-language') === 'zh') initialLanguage = 'zh'; } catch {}
+  apply(initialLanguage);
   button.addEventListener('click',()=>apply(document.documentElement.lang==='en'?'zh':'en'));
 })();
