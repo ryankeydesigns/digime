@@ -1,0 +1,62 @@
+/* Site chrome only. Project artwork retains its own palette. */
+:root{
+  color-scheme:light;
+  --bg:#fff;
+  --paper:#fff;
+  --ink:#101010;
+  --muted:#444;
+  --line:#d3d3d3;
+  --acid:#141414;
+}
+body{background:#fff;color:#101010}
+.bar{background:rgba(255,255,255,.96);color:#101010;box-shadow:0 1px 0 #00000003}
+.brand svg,.signal,.edition,.period,.accent,.hero h1 .period,.case-title h1 span{color:#101010}
+.where,.hero-bottom p,.hero-meta,.label{color:#444}
+.where i{background:#141414}
+.lang{border-color:#b5b5b5;color:#101010}
+.lang:hover{color:#fff;background:#101010;border-color:#101010}
+.grid-art{
+ background:linear-gradient(90deg,#10101014 1px,transparent 1px),linear-gradient(#10101014 1px,transparent 1px);
+ background-size:clamp(36px,8vw,110px) clamp(36px,8vw,110px)
+}
+.hero-mark{color:#161616;opacity:.38}
+.outline{-webkit-text-stroke-color:#101010}
+.about,.strategy,.footer{background:#fff;color:#101010;border-top:1px solid var(--line)}
+.about .label,.strategy .label,.footer .label,.footer .lede,.about .lede,.design-choices p,.design-choices .mono{color:#444;border-color:var(--line)}
+.about-links a:hover,.footer .text-link:hover,nav a:hover,.reel-step h3 a:hover{color:#101010;text-decoration:underline;text-underline-offset:.18em}
+.portrait{background:#eeeeee}
+.portrait figcaption{background:#fff;color:#101010}
+.skip,.pill,.footer .pill{background:#fff;color:#101010;border:1px solid #101010;box-shadow:none}
+.pill:hover,.footer .pill:hover{background:#101010;color:#fff}
+.footer h2 span{color:#101010}
+.footer .footline,.design-choices article{border-color:var(--line)}
+.reel{--reel-line:#d3d3d3;--reel-active:#101010}
+.reel-jump[aria-current=true]{color:#101010;text-decoration:underline;text-underline-offset:.22em}
+.reel-jump:hover{color:#101010;text-decoration:underline;text-underline-offset:.22em}
+.reel-case-link{color:#101010;border-color:#a7a7a7}
+.reel-case-link:hover{color:#fff;background:#101010;border-color:#101010}
+.reel-word,.overword,.covermark,.cover figcaption,.art .caption{color:#fff}
+.art .caption{background:#161616}
+.route-map,.route-root,.route-legs a{background:#fff;color:#101010;border-color:#bdbdbd}
+.route-root{border-color:#777}
+.route-legs::before{background:#777}
+.route-legs a:hover,.route-legs a:focus-visible{border-color:#101010;background:#f5f5f5}
+.route-legs .mono,.route-root .accent,.detail-icon{color:#101010}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid #111;outline-offset:4px}
+
+/* Content is separated by whitespace rather than ornamental rules. */
+.bar,.hero-meta,.hero-bottom,.label,.about,.strategy,.footer,.footline,
+.reel-scroll-index,.reel-step,.project-header,.service-list,details,
+.fact-strip,.fact-strip>div+div,.design-choices article,.route-map{
+  border:0
+}
+.grid-art,.hero-mark,.reel-cross,.art::after{display:none}
+.bar{box-shadow:none}
+.hero-meta,.label{padding-bottom:0}
+.reel-jump[aria-current=true]{font-weight:800;text-decoration:none;background:#f2f2f2}
+.reel-jump:hover{text-decoration:none;background:#f4f4f4}
+.text-link,.about-links a,.case-entry{border:0;font-weight:700}
+.text-link:hover,.about-links a:hover,.case-entry:hover{text-decoration:underline;text-underline-offset:.2em}
+.route-root,.route-legs a{border:0;background:#f5f5f5}
+.route-legs a:hover,.route-legs a:focus-visible{background:#eaeaea}
+.route-legs::before{display:none}

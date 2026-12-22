@@ -1,0 +1,2 @@
+.cover-client{background:var(--case-color,#283044)}.cover-client img{object-position:60% 50%}.cover-client .covermark{max-width:68%;font-size:clamp(1.5rem,5.4vw,5.5rem);overflow-wrap:break-word;text-wrap:balance}.case-title h1{font-size:clamp(4.25rem,10.6vw,10.4rem)}.strategy h2{max-width:18ch}.route-legs a strong{font-size:clamp(1.1rem,2vw,1.85rem)}
+@media(max-width:700px){.cover-client .covermark{font-size:clamp(1.25rem,8vw,3.6rem);max-width:75%}.case-title h1{font-size:clamp(3.9rem,13vw,7.8rem)}.foot-actions{align-items:flex-start}}
