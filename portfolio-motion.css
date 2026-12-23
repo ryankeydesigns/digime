@@ -1,0 +1,35 @@
+/* RyanKey: restrained motion; layout, artwork, and interaction remain independent. */
+@keyframes rk-title-enter{
+  from{opacity:.35;transform:translateY(13px);clip-path:inset(0 0 10% 0)}
+  to{opacity:1;transform:translateY(0);clip-path:inset(-.1em -.1em -.2em -.1em)}
+}
+@keyframes rk-copy-enter{
+  from{opacity:.42;transform:translateY(9px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@keyframes rk-art-enter{
+  from{opacity:.6;transform:translateY(12px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@media(prefers-reduced-motion:no-preference){
+  .idx-title h1,.case-title h1{animation:rk-title-enter .48s cubic-bezier(.2,.78,.25,1) backwards}
+  .idx-intro,.case-intro{animation:rk-copy-enter .38s .045s cubic-bezier(.2,.78,.25,1) backwards}
+  .rk-motion-name.rk-motion-shown{animation:rk-copy-enter .36s var(--rk-stagger,0ms) cubic-bezier(.2,.78,.25,1) backwards}
+  .rk-motion-copy.rk-motion-shown{animation:rk-copy-enter .43s cubic-bezier(.2,.78,.25,1) backwards}
+  .rk-motion-art.rk-motion-shown{animation:rk-art-enter .5s cubic-bezier(.2,.78,.25,1) backwards}
+}
+@media(max-width:700px) and (prefers-reduced-motion:no-preference){
+  .idx-title h1,.case-title h1{animation-duration:.36s}
+  .rk-motion-name.rk-motion-shown{animation-delay:0ms;animation-duration:.28s}
+  .rk-motion-copy.rk-motion-shown,.rk-motion-art.rk-motion-shown{animation-duration:.34s}
+}
+/* Native cross-document transitions only on browsers that support them.
+   This never intercepts link clicks or delays navigation. */
+@view-transition{navigation:auto}
+@keyframes rk-page-out{from{opacity:1}to{opacity:0;transform:translateY(-4px)}}
+@keyframes rk-page-in{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+::view-transition-old(root){animation:rk-page-out .18s ease-out both}
+::view-transition-new(root){animation:rk-page-in .26s cubic-bezier(.2,.7,.25,1) both}
+@media(prefers-reduced-motion:reduce){
+  ::view-transition-old(root),::view-transition-new(root){animation:none}
+}
