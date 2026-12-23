@@ -1,7 +1,11 @@
 (() => {
   const root = document.documentElement, key = 'rk-portfolio-theme';
-  let dark = false;
-  try { dark = localStorage.getItem(key) === 'dark'; } catch {}
+  // Local time: 07:00–18:59 day; 19:00–06:59 night.
+  const byTime = () => { const hour = new Date().getHours(); return hour < 7 || hour >= 19; };
+  let saved = null;
+  try { saved = localStorage.getItem(key); } catch {}
+  let manual = saved === 'dark' || saved === 'light';
+  let dark = manual ? saved === 'dark' : byTime();
   root.dataset.theme = dark ? 'dark' : 'light';
   const ready = () => {
     const toggle = document.querySelector('#theme-toggle');
@@ -16,14 +20,29 @@
       if (meta) meta.content = dark ? '#101010' : '#ffffff';
     };
     toggle.addEventListener('click', () => {
+      manual = true;
       dark = !dark;
       try { localStorage.setItem(key, dark ? 'dark' : 'light'); } catch {}
       apply();
     });
     new MutationObserver(apply).observe(root, {attributes:true,attributeFilter:['lang']});
     window.addEventListener('storage', e => {
-      if (e.key === key) { dark = e.newValue === 'dark'; apply(); }
+      if (e.key === key || e.key === null) {
+        manual = e.newValue === 'dark' || e.newValue === 'light';
+        dark = manual ? e.newValue === 'dark' : byTime();
+        apply();
+      }
     });
+    const syncTime = () => {
+      if (!manual) {
+        const next = byTime();
+        if (next !== dark) { dark = next; apply(); }
+      }
+    };
+    // Update while left open across 07:00 / 19:00; manual choices take priority.
+    setInterval(syncTime, 1000 * 15);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) syncTime(); });
+    window.addEventListener('pageshow', syncTime);
     apply();
     toggle.hidden = false;
   };
