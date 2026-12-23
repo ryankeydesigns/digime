@@ -36,3 +36,8 @@ html[data-theme=dark] .rk-review-stars{color:#ffc34f}
   .rk-review-card{padding:1rem}
   .rk-review-stars{font-size:.94rem}
 }
+
+/* Continuous motion is enhanced by JS; manual snap remains the no-JS/reduced-motion fallback. */
+.rk-review-grid.is-looping{scroll-snap-type:none}
+.rk-review-controls [data-review-play]{font-size:1rem}
+.rk-review-controls [data-review-play][hidden]{display:none}
