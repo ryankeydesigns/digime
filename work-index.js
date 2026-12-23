@@ -70,7 +70,7 @@
           const cropW=Math.min(im.naturalWidth-sx,sw*im.naturalWidth/width);
           if(cropW>0)ctx.drawImage(im,sx,0,cropW,im.naturalHeight,x,0,sw+.25,h);
         } else if (Math.abs(shift)>3) {
-          ctx.fillStyle='#fff';ctx.fillRect(x,0,sw+.25,h);
+          ctx.fillStyle=document.documentElement.dataset.theme==='dark'?'#101010':'#fff';ctx.fillRect(x,0,sw+.25,h);
         }
       }
       frame.classList.add('is-slicing');

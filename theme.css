@@ -1,0 +1,100 @@
+/* Portfolio-only appearance switch. Project artwork always keeps its original colors. */
+.theme-toggle{display:grid;place-items:center;flex:0 0 auto;align-self:center;width:2.1rem;height:2.1rem;padding:0;border:0;border-radius:.2rem;background:transparent;color:inherit;cursor:pointer}
+.theme-toggle[hidden]{display:none}
+.theme-toggle svg{width:1.1rem;height:1.1rem;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+.theme-toggle .theme-sun{display:none}
+.theme-toggle:hover{background:#eee}
+.idx-nav{grid-template-columns:auto minmax(0,1fr) auto auto auto;column-gap:clamp(.4rem,1.4vw,1.3rem)}
+.bar{gap:clamp(.45rem,1.5vw,1.4rem)}
+@media(max-width:960px){
+  .idx-nav{grid-template-columns:minmax(0,1fr) auto auto auto;column-gap:.4rem}
+}
+@media(max-width:700px){
+  .idx-nav{column-gap:.32rem}
+  .idx-nav .lang{min-width:1.55rem;padding:.2rem .15rem}
+  .theme-toggle{width:1.85rem;height:2rem}
+  .bar .brand.rk-wordmark{font-size:1.02rem}
+  .bar nav{gap:.5rem}
+  .bar .lang{min-width:1.85rem;padding:.3rem .2rem}
+}
+@media(max-width:430px){
+  .idx-brand.rk-wordmark{font-size:.94rem}
+  .idx-nav nav{gap:.4rem;font-size:.72rem}
+  .idx-nav .lang{font-size:.75rem;min-width:1.35rem}
+  .theme-toggle{width:1.6rem}
+  .theme-toggle svg{width:1rem;height:1rem}
+  .idx-nav{column-gap:.28rem}
+  .bar .brand.rk-wordmark{font-size:.94rem}
+}
+@media(max-width:350px){
+  .rk-index{--edge:.68rem}
+  .idx-brand.rk-wordmark{font-size:.82rem}
+  .idx-nav nav{font-size:.67rem;gap:.27rem}
+  .idx-nav{column-gap:.22rem}
+  .idx-nav .lang{min-width:1.15rem;font-size:.68rem}
+  .theme-toggle{width:1.45rem}
+  .bar{gap:.3rem;padding-inline:.85rem}
+  .bar .brand.rk-wordmark{font-size:.85rem}
+}
+
+/* Black interface, white foreground. Do not invert photography or screenshots. */
+html[data-theme=dark]{
+  color-scheme:dark;
+  --bg:#101010;--paper:#101010;--ink:#fff;--muted:#bcbcbc;--line:#505050;--acid:#fff;--soft:#252525
+}
+html[data-theme=dark] body,
+html[data-theme=dark] .idx-nav,
+html[data-theme=dark] .bar,
+html[data-theme=dark] .about,
+html[data-theme=dark] .strategy,
+html[data-theme=dark] .footer,
+html[data-theme=dark] .route-map{background:var(--bg);color:var(--ink)}
+html[data-theme=dark] .idx-location,
+html[data-theme=dark] .idx-intro,
+html[data-theme=dark] .idx-category,
+html[data-theme=dark] .idx-no,
+html[data-theme=dark] .idx-preview figcaption,
+html[data-theme=dark] .case-eyebrow,
+html[data-theme=dark] .about .lede,
+html[data-theme=dark] .footer .lede,
+html[data-theme=dark] .design-choices p,
+html[data-theme=dark] .design-choices .mono,
+html[data-theme=dark] .label,
+html[data-theme=dark] .where{color:var(--muted)}
+html[data-theme=dark] .idx-count,
+html[data-theme=dark] .accent,
+html[data-theme=dark] .case-title h1 span,
+html[data-theme=dark] .footer h2 span,
+html[data-theme=dark] .detail-icon,
+html[data-theme=dark] nav a:hover,
+html[data-theme=dark] .about-links a:hover,
+html[data-theme=dark] .footer .text-link:hover{color:var(--ink)}
+html[data-theme=dark] .idx-switch button,
+html[data-theme=dark] .idx-fold,
+html[data-theme=dark] .lang{color:var(--ink)}
+html[data-theme=dark] .idx-switch button[aria-pressed=true]{color:var(--bg);background:var(--ink)}
+html[data-theme=dark] .idx-switch button:not([aria-pressed=true]):hover,
+html[data-theme=dark] .idx-fold,
+html[data-theme=dark] .theme-toggle:hover{background:#292929}
+html[data-theme=dark] .idx-fold:hover{background:#383838}
+html[data-theme=dark] .lang{border-color:var(--line)}
+html[data-theme=dark] .lang:hover{background:var(--ink);color:var(--bg)}
+html[data-theme=dark] .skip,
+html[data-theme=dark] .pill,
+html[data-theme=dark] .footer .pill{color:var(--ink);background:var(--bg);border-color:var(--ink)}
+html[data-theme=dark] .pill:hover,
+html[data-theme=dark] .footer .pill:hover{background:var(--ink);color:var(--bg)}
+html[data-theme=dark] .portrait{background:#242424}
+html[data-theme=dark] .portrait figcaption,
+html[data-theme=dark] .cover figcaption{color:var(--muted);background:var(--bg)}
+html[data-theme=dark] .route-map .route-root{background:#f1f1f1;color:#101010}
+html[data-theme=dark] .route-map .route-root .accent,
+html[data-theme=dark] .route-map .route-root>span:last-child{color:#101010}
+html[data-theme=dark] .route-legs a{background:#282828;color:#fff}
+html[data-theme=dark] .route-legs .mono{color:#fff}
+html[data-theme=dark] .route-legs a>span:last-child{color:#d4d4d4}
+html[data-theme=dark] .route-legs a:hover,
+html[data-theme=dark] .route-legs a:focus-visible{background:#393939}
+html[data-theme=dark] :is(a,button,summary):focus-visible{outline-color:#fff}
+html[data-theme=dark] .theme-toggle .theme-moon{display:none}
+html[data-theme=dark] .theme-toggle .theme-sun{display:block}
