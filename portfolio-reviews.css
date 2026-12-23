@@ -41,3 +41,6 @@ html[data-theme=dark] .rk-review-stars{color:#ffc34f}
 .rk-review-grid.is-looping{scroll-snap-type:none}
 .rk-review-controls [data-review-play]{font-size:1rem}
 .rk-review-controls [data-review-play][hidden]{display:none}
+
+/* Align the mobile review controls with the left edge of the review cards. */
+@media(max-width:700px){.rk-review-controls{justify-content:flex-start}}
