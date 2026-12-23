@@ -44,3 +44,6 @@ html[data-theme=dark] .rk-review-stars{color:#ffc34f}
 
 /* Align the mobile review controls with the left edge of the review cards. */
 @media(max-width:700px){.rk-review-controls{justify-content:flex-start}}
+
+/* Mobile: separate the link from the controls, then group the verification date closely with the link. */
+@media(max-width:700px){.rk-review-foot{margin-top:calc(.7rem + 20px);flex-direction:column;align-items:flex-start;gap:.2rem}}
