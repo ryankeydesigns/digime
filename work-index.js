@@ -27,13 +27,15 @@
     const ctx = canvas.getContext('2d');
     const inProject=!!frame.closest('[data-index-project]');
     let onscreen=false,touching=false,touchUntil=0,autoPositionStale=true;
-    let tiles=[], frameId=0, px=0, py=0, priorX=0, time=0, phase=0, energy=0, position=0;
+    let originalCount=0, tiles=[], frameId=0, px=0, py=0, priorX=0, time=0, phase=0, energy=0, position=0;
     let hovered=false, held=false, dragged=false, movedUntil=0, grip=0, startPos=0, lastAt=0;
-    const wrapSize=()=>tiles[4]?.offsetLeft-tiles[0]?.offsetLeft || 0;
+    const wrapSize=()=>tiles[originalCount]?.offsetLeft-tiles[0]?.offsetLeft || 0;
     const visibleWidth=()=>viewport.clientWidth;
     const syncPosition=() => { position=viewport.scrollLeft; };
     const loadTiles=() => {
-      for (const im of Array.from(track.children).slice(0,4)) {
+      const original=Array.from(track.children);
+      originalCount=original.length;
+      for (const im of original) {
         const clone=im.cloneNode(false); clone.removeAttribute('fetchpriority'); track.append(clone);
       }
       tiles=Array.from(track.children);
@@ -171,14 +173,14 @@
       },{threshold:.02});
       visibility.observe(frame);
     }
-    return {setImages,refresh};
+    return {setImages,refresh,getSources:()=>tiles.slice(0,originalCount).map(im=>im.getAttribute('src'))};
   };
   for(const strip of layout.querySelectorAll('.idx-strip-frame'))stripInstances.set(strip,buildStrip(strip));
   const previewStrip=stripInstances.get(preview.querySelector('.idx-strip-frame'));
   const activatePreview=(project)=>{
     if (layout.dataset.view!=='list' || activeProject===project) return;
     const a=project.querySelector('h2 a');
-    const sources=[...project.querySelectorAll('.idx-strip-track img')].slice(0,4).map(im=>im.getAttribute('src'));
+    const sources=stripInstances.get(project.querySelector('.idx-strip-frame')).getSources();
     activeProject=project;
     previewStrip.setImages(sources,a.getAttribute('href'),a.textContent);
     caption.textContent=project.querySelector('.idx-no').textContent+' · '+a.textContent;
